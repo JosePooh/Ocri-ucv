@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>OCRI UCV | Plataforma Estudiantil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="loginPage" class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="logo">OCRI</div>
+      <h1>Plataforma Internacional UCV</h1>
+      <p>Accede a becas, intercambios, requisitos y postulaciones.</p>
+    </div>
+
+    <div class="tabs">
+        <button id="tabLogin" class="tab active" type="button">Ingresar</button>
+        <button id="tabRegistro" class="tab" type="button">Registrarme</button>
+    </div>
+
+    <form id="loginForm">
+        <input type="email" id="loginCorreo" placeholder="Correo institucional" required>
+        <input type="password" id="loginCodigo" placeholder="Código de estudiante" required>
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <form id="registroForm" class="hidden">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="correo" placeholder="Correo institucional" required>
+        <input type="text" id="codigo" placeholder="Código de estudiante" required>
+
+    <select id="carrera" required>
+        <option value="">Selecciona tu carrera</option>
+        <option>Ingeniería de Sistemas</option>
+        <option>Administración</option>
+        <option>Psicología</option>
+        <option>Derecho</option>
+        <option>Contabilidad</option>
+    </select>
+
+    <button type="submit">Crear cuenta</button>
+    </form>
+  </div>
+</section>
+
+<section id="dashboard" class="dashboard hidden">
+  <aside class="sidebar">
+    <h2>OCRI UCV</h2>
+    <a class="active">🏠 Inicio</a>
+    <a>🌍 Convocatorias</a>
+    <a>🎓 Becas</a>
+    <a>📄 Documentos</a>
+    <a>📌 Postulaciones</a>
+    <a>🔔 Notificaciones</a>
+    <button id="logoutBtn">Cerrar sesión</button>
+  </aside>
+
+  <main class="content">
+    <header>
+      <div>
+        <h1 id="saludo">Bienvenido</h1>
+        <p>Panel estudiantil tipo Trilce para oportunidades internacionales.</p>
+      </div>
+      <button id="modoBtn">🌙 Modo oscuro</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span>Nuevo portal OCRI</span>
+        <h2>Encuentra oportunidades según tu carrera</h2>
+        <p>Consulta convocatorias, revisa requisitos y postula desde una sola plataforma.</p>
+      </div>
+      <button onclick="scrollConvocatorias()">Ver convocatorias</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <h3 id="totalConvocatorias">0</h3>
+        <p>Convocatorias</p>
+      </div>
+      <div class="stat">
+        <h3 id="totalPaises">0</h3>
+        <p>Países disponibles</p>
+      </div>
+      <div class="stat">
+        <h3 id="totalPostulaciones">0</h3>
+        <p>Mis postulaciones</p>
+      </div>
+    </section>
+
+    <section id="convocatoriasSection" class="panel">
+      <div class="panel-title">
+        <h2>Convocatorias recientes</h2>
+        <input type="text" id="buscar" placeholder="Buscar por país, tipo o título...">
+      </div>
+
+      <div id="listaConvocatorias" class="cards"></div>
+    </section>
+
+    <section id="panelMisPostulaciones" class="panel">
+      <h2>Mis postulaciones</h2>
+      <div id="misPostulaciones" class="postulaciones"></div>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+        <h2>Panel Administrador OCRI</h2>
+
+        <form id="formConvocatoria" class="admin-form">
+            <input type="hidden" id="convocatoriaId">
+
+            <input type="text" id="tituloConv" placeholder="Título de convocatoria" required>
+
+            <select id="tipoConv" required>
+                <option value="">Tipo</option>
+                <option>Beca</option>
+                <option>Intercambio</option>
+                <option>Pasantía</option>
+                <option>Curso internacional</option>
+            </select>
+
+        <input type="text" id="paisConv" placeholder="País" required>
+
+        <select id="carreraConv">
+            <option>Todas</option>
+            <option>Ingeniería de Sistemas</option>
+            <option>Administración</option>
+            <option>Psicología</option>
+            <option>Derecho</option>
+            <option>Contabilidad</option>
+        </select>
+
+        <input type="date" id="fechaConv" required>
+
+        <input type="text" id="documentoConv" placeholder="URL de documento o requisitos">
+
+        <textarea id="descripcionConv" placeholder="Descripción" required></textarea>
+
+        <button type="submit">Guardar convocatoria</button>
+    </form>
+</section>
+
+<section id="adminPostulaciones" class="panel hidden">
+  <h2>Postulaciones de estudiantes</h2>
+  <div id="listaAdminPostulaciones" class="postulaciones"></div>
+</section>
+
+<section class="panel">
+  <h2>Recomendación según tu carrera</h2>
+  <div id="recomendacionIA" class="recomendacion"></div>
+</section>
+
+<section class="panel">
+  <h2>Mapa de países disponibles</h2>
+  <div id="mapaPaises" class="mapa"></div>
+</section>
+  </main>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
